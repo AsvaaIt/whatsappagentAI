@@ -1,0 +1,17 @@
+node -e '
+const { MongoClient } = require("mongodb");
+async function seed() {
+  const client = new MongoClient(process.env.MONGO_URI || "mongodb://localhost:27017");
+  await client.connect();
+  const db = client.db("campaign_db");
+  await db.collection("contacts").insertOne({
+    name: "John Doe",
+    phone: "15551234567", // Include country code, digits only
+    status: "PENDING",
+    notes: "Requested a demo on our enterprise API pricing."
+  });
+  console.log("Database seeded successfully.");
+  await client.close();
+}
+seed();
+'
